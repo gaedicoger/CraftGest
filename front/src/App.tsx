@@ -1,10 +1,9 @@
-
+import LoginPage from "./pages/LoginPage"
+import './App.css'
 
 function App() {
   return (
-    <main>
-      <h1>La Roulotte</h1>
-    </main>
+    <LoginPage/>
   )
 }
 

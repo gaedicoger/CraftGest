@@ -1,0 +1,22 @@
+:root {
+  --roulotte: #19443a;
+  --fond: #f6ecdf;
+  --police-marque: 'Caprasimo', serif;
+  --police-titres: 'Fraunces Variable', serif;
+  --police-texte: 'Nunito Variable', sans-serif;
+  font-family: var(--police-texte);
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: #222;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titres);
+}
+
+input, button {
+  font-family: inherit;
+}
