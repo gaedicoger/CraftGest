@@ -15,3 +15,12 @@ export async function login(mail: string, password: string): Promise<MeResponse>
     }
     return response.json()
 }
+
+export async function me(): Promise<MeResponse> {
+    const response = await fetch('/api/auth/me')
+
+    if (!response.ok) {
+        throw new Error('Non connectée')
+    }
+    return response.json()
+}
