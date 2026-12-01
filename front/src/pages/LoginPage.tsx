@@ -1,7 +1,7 @@
 import { useState, type SubmitEvent } from 'react'
 import logo from '../assets/Roulotte.svg'
 import './LoginPage.css'
-import { login } from '../services/authService'
+import { login } from '../api/authApi'
 
 function LoginPage() {
   const [mail, setMail] = useState('') //Usestate pour le champ mail, mail contient la valeur, set sert à la changer, démarre vide quand le composant est chargé
