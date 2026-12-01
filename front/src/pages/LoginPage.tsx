@@ -2,19 +2,21 @@ import { useState, type SubmitEvent } from 'react'
 import logo from '../assets/Roulotte.svg'
 import './LoginPage.css'
 import { login } from '../api/authApi'
+import { useNavigate } from 'react-router'
 
 function LoginPage() {
   const [mail, setMail] = useState('') //Usestate pour le champ mail, mail contient la valeur, set sert à la changer, démarre vide quand le composant est chargé
   const [password, setPassword] = useState('')
   const [error, setError]= useState('')
+  const navigate= useNavigate()
 
  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault() //empêche la navigateur de rafraichir la page comme elle contient un formulaire
     setError('')
 
     try {
-    const user = await login(mail, password)
-    console.log(user)
+    await login(mail, password)
+    navigate('/stock')
     } catch {
       setError('Identifiants incorrects')
     }
