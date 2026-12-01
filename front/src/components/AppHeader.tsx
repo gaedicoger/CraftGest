@@ -1,10 +1,17 @@
 import logo from '../assets/Roulotte.svg'
 import './AppHeader.css'
 import { useState } from 'react'
-import {NavLink} from 'react-router'
+import {NavLink, useNavigate} from 'react-router'
+import { logout } from '../api/authApi'
 
 function AppHeader() {
   const [isOpen, setIsOpen] = useState(false)
+  const navigate =useNavigate()
+
+  async function handleLogout() {
+  await logout()
+  navigate('/connexion')
+}
 
   function closeMenu() {
     setIsOpen(false)
@@ -21,8 +28,11 @@ function AppHeader() {
         <span></span>
         </button>
         {isOpen && (<nav className="burger-menu"><NavLink to="/stock" onClick={closeMenu} >Stock</NavLink>
-        <NavLink to="/ventes" onClick={closeMenu}>Ventes</NavLink>
-        <NavLink to="/stats" onClick={closeMenu}>Statistiques</NavLink></nav>)}
+          <NavLink to="/ventes" onClick={closeMenu}>Ventes</NavLink>
+          <NavLink to="/stats" onClick={closeMenu}>Statistiques</NavLink><button className="logout-button" onClick={handleLogout}>
+          Se déconnecter
+          </button></nav>
+      )}
         </div>
     </header>
   )

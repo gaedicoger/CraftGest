@@ -24,3 +24,7 @@ export async function me(): Promise<MeResponse> {
     }
     return response.json()
 }
+
+export async function logout(): Promise<void> {
+  await fetch('/api/auth/logout', { method: 'POST' })
+}

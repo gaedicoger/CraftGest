@@ -76,3 +76,20 @@
   color: white;
   font-weight: 700;
 }
+
+.logout-button {
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border: none;
+  border-top: 1px solid #e5ddd2;
+  border-radius: 0 0 8px 8px;
+  background: none;
+  color: var(--roulotte);
+  font-size: 1.05rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: var(--fond);
+}
