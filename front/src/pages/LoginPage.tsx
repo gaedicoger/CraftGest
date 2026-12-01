@@ -1,10 +1,8 @@
 import { useState, type SubmitEvent } from 'react'
 import logo from '../assets/Roulotte.svg'
+import './LoginPage.css'
+import { login } from '../services/authService'
 
-type MeResponse = {
-    id: number
-    role: string
-}
 function LoginPage() {
   const [mail, setMail] = useState('') //Usestate pour le champ mail, mail contient la valeur, set sert à la changer, démarre vide quand le composant est chargé
   const [password, setPassword] = useState('')
@@ -14,20 +12,13 @@ function LoginPage() {
     event.preventDefault() //empêche la navigateur de rafraichir la page comme elle contient un formulaire
     setError('')
 
-    const response = await fetch('/api/auth/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ mail, password }),
-  })
-
-  if (!response.ok) {
-    setError('Identifiants incorrects')
-    return
-  }
-
-  const user: MeResponse = await response.json()
-  console.log(user)
-  }
+    try {
+    const user = await login(mail, password)
+    console.log(user)
+    } catch {
+      setError('Identifiants incorrects')
+    }
+ }
 
   return (
     <main className="login-page">
