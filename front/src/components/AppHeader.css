@@ -1,0 +1,42 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.app-header-logo {
+  width: 80px;
+}
+
+.app-name {
+  font-family: var(--police-marque);
+  font-size: 1.75rem;
+  color: var(--roulotte);
+}
+
+.business-name {
+  margin-left: auto;
+  font-family: var(--police-titres);
+  font-size: 1.1rem;
+  color: var(--roulotte);
+}
+
+.burger-button {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.burger-button span {
+  width: 28px;
+  height: 3px;
+  background: var(--roulotte);
+  border-radius: 2px;
+}
