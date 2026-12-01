@@ -1,9 +1,14 @@
 import logo from '../assets/Roulotte.svg'
 import './AppHeader.css'
 import { useState } from 'react'
+import {NavLink} from 'react-router'
 
 function AppHeader() {
   const [isOpen, setIsOpen] = useState(false)
+
+  function closeMenu() {
+    setIsOpen(false)
+  }
 
   return (
     <header className="app-header">
@@ -15,7 +20,9 @@ function AppHeader() {
         <span></span>
         <span></span>
         </button>
-        {isOpen && (<nav className="burger-menu"><p>Le menu est ouvert!</p></nav>)}
+        {isOpen && (<nav className="burger-menu"><NavLink to="/stock" onClick={closeMenu} >Stock</NavLink>
+        <NavLink to="/ventes" onClick={closeMenu}>Ventes</NavLink>
+        <NavLink to="/stats" onClick={closeMenu}>Statistiques</NavLink></nav>)}
         </div>
     </header>
   )

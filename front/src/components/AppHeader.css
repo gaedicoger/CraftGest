@@ -52,3 +52,27 @@
   border-radius: 0 0 12px 12px;
   box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.12);
 }
+
+.burger-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.burger-menu a {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  color: var(--roulotte);
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+.burger-menu a:hover {
+  background: var(--fond);
+}
+
+.burger-menu a.active {
+  background: var(--roulotte);
+  color: white;
+  font-weight: 700;
+}
