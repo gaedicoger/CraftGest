@@ -1,6 +1,7 @@
 .app-header {
   display: flex;
   align-items: center;
+  position: relative;
   gap: 1rem;
   padding: 0.75rem 1rem;
   background: white;
@@ -39,4 +40,15 @@
   height: 3px;
   background: var(--roulotte);
   border-radius: 2px;
+}
+
+.burger-menu {
+  position: absolute;
+  top: 100%;
+  right: 1rem;
+  min-width: 200px;
+  padding: 1rem;
+  background: white;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.12);
 }
